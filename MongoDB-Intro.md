@@ -29,3 +29,6 @@ La [documentación](https://docs.mongodb.org/manual/), [Mongo University(gratis 
 ### Conclusión:
 Mongodb es una gran herramienta que permite hacer aplicaciones con modelos de datos dinámicos y realizar aplicaciones en tiempo real. Funciona en windows, mac, linux y tiene drivers para múltiples lenguajes. En el caso de nodejs, el driver se asimila mucho a las queries del REPL (mongodb en la terminal).
  Para empezar es necesario bajarse mongodb y ejecutar el proceso mongod como standalone o servicio (tener encuenta la carpeta /data/db). Luego una vez levantado el server, se puede ingresar con un cliente, el caso de la terminal se llama mongo. Por default, el server, escucha en el puerto 27017. 
+
+### Para bajar MongoDB:
+https://www.mongodb.org/downloads#production
