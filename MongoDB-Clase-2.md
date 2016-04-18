@@ -1,3 +1,5 @@
+1. Insert
+1. Remove
 1. Update Operators
   * $set
   * $unset
@@ -6,8 +8,6 @@
   * $push
   * $pop
   * $addToSet
-1. Remove
-1. Insert
 1. Schema-less
   * One To One
   * One To Many
