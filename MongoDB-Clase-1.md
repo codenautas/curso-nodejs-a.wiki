@@ -78,7 +78,7 @@ db.personas.find( {$or: [{state:"California"}, {state:"New York" } ]  })
 ```
 13. Contar cuantas personas hay entre 20 y 30 años.Ordernar las por edad
 ```javascript
-db.personas.find({ $and: [{ age:{$gte:20} },{ age: {$lte:30} }] }).sort({ age:-1 })
+db.personas.find({ $and: [{ age:{ $gte:20 } },{ age:{ $lte:30 } }] }).sort({ age:-1 })
 ```
 14. Contar cuantas personas hay que trabajan y estudian entre 20 y 30 años. Ordernar por edad
 15. Contar cuantas personas mayores de 50 años estudian. traer solo 3.
