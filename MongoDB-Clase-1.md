@@ -53,18 +53,33 @@ mongoimport --db test --collection people --file people.json
 ```
 
 1. Consultar todas las personas con género masculino.
+```javascript
+db.personas.find({gender:"male"})
+```
 2. Contar todas las personas con género masculino.
 3. Consultar todas las personas que tengan número de teléfono ($exists)
 4. Consultar todas las personas que trabajan
 5. Consultar todas las personas que estudian	
 6. Consultar todas las personas que trabajan y estudian
+```javascript
+db.personas.find({worker:true,student:true})
+```
 7. Consultar todas las personas mayores de 18 años.
 8. Consultar todas las personas de genero femenino.
 9. Consultar todas las personas mayores de 18 años y de género femenino. ($gte)
+```javascript
+db.personas.find({age: {$gte:18} , gender:"female"})
+```
 10. Consultar todas las personas mayores de 18 años y de género masculino, devolver sólo su nombre.
 11. Consultar todas las personas que vivan en California
 12. Consultar todas las personas que vivan en California o en New York, solo devolver el salario.
+```javascript
+db.personas.find( {$or: [{state:"California"}, {state:"New York" } ]  })
+```
 13. Contar cuantas personas hay entre 20 y 30 años.Ordernar las por edad
 14. Contar cuantas personas hay que trabajan y estudian entre 20 y 30 años. Ordernar por edad
 15. Contar cuantas personas mayores de 50 años estudian. traer solo 3.
 16. Contar cuantas personas mayores de 50 años estudian y trabajan, ordenar por salary.
+```javascript
+db.personas.find( {age: {$gt:50} , worker:true, student:true },{salary:1}).sort({salary:-1})
+```
