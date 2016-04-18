@@ -1,5 +1,3 @@
-# MongoDB Clase 2
-
 1. Update Operators
   * $set
   * $unset
