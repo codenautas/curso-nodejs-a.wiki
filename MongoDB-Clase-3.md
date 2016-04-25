@@ -17,5 +17,5 @@ db.hotels.find().explain({queryPlanner:"executtionStats"})
 ```
 [Indexes](https://docs.mongodb.org/manual/reference/method/db.collection.createIndex/#db.collection.createIndex)
 ```javascript
-db.hotels.createIndex({date: -1})
+db.sales.createIndex({date: -1})
 ```
