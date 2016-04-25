@@ -118,12 +118,10 @@ db.gente.find( { age: {$lt:18} } ,(err,docs) => {
 ```javascript
 "use strict";
 
-
-
 module.exports = {
 
     getPersonById(id,cb){
-        db.gente.find({_id:id},(err,person) => {
+        db.gente.findOne({_id:id},(err,person) => {
             if(err){
                 cb(err,null);
             }else{
