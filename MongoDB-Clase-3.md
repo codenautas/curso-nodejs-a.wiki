@@ -13,7 +13,7 @@
 [MongoDB Collection Methods v3.2](https://docs.mongodb.org/manual/reference/method/js-collection/)
 [MongoDB Explain Results](https://docs.mongodb.org/manual/reference/explain-results/)
 ```javascript
-db.hotels.find().explain({queryPlanner:"executtionStats"})
+db.hotels.find().explain({queryPlanner:"executionStats"})
 ```
 [Indexes](https://docs.mongodb.org/manual/reference/method/db.collection.createIndex/#db.collection.createIndex)
 ```javascript
