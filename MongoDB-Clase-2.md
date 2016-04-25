@@ -48,7 +48,7 @@ db.personas.remove({worker:false,student:false},{multi:true})
 db.personas.count()
 ```
 
-## Ejercicios Parte 2(Mongodb + Node.js);
+## Ejercicios Parte 2(Mongodb + Node.js)
 Volver a generar la DB.
 ```javascript
 use test
@@ -121,7 +121,7 @@ db.gente.find( { age: {$lt:18} } ,(err,docs) => {
 module.exports = {
 
     getPersonById(id,cb){
-        db.gente.findOne({_id:id},(err,person) => {
+        db.personas.findOne({_id:id},(err,person) => {
             if(err){
                 cb(err,null);
             }else{
