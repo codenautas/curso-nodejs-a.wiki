@@ -115,6 +115,25 @@ db.gente.find( { age: {$lt:18} } ,(err,docs) => {
 
 ### Crear una Libreria con los siguientes métodos. (Person Lib)
 1. getPersonById
+```javascript
+"use strict";
+
+
+
+module.exports = {
+
+    getPersonById(id,cb){
+        db.gente.find({_id:id},(err,person) => {
+            if(err){
+                cb(err,null);
+            }else{
+                cb(null,person);
+            }
+        });
+    },
+
+};
+```
 1. getPersonByAge
 1. getPersonByGender
 1. getPersonWhoWork
