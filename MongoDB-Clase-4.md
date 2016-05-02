@@ -133,6 +133,21 @@ db.phones.aggregate([
 ```
 
 
+```javascript
+db.phones.aggregate([
+	{
+		$group:{
+			_id: { maker: "$manufacturer" },
+			max_price: { $max: "$price"}
+		}
+	}
+])
+```
+
+```bson
+{ "_id" : { "maker" : "Google" }, "max_price" : "3988.63" }
+{ "_id" : { "maker" : "Apple" }, "max_price" : "3981.35" }
+```
 
 
 
