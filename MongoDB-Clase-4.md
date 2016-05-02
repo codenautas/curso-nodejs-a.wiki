@@ -95,6 +95,25 @@ Coloca todo lo que está en el pipeline a ese momento en una nueva colleciton
 * $last Toma el último objeto de los objetos
 
 
+### Ejemplo $addToSet 
+
+Si quiero saber que categorias vende cada fábrica puedo usar addToSet
+```javascript
+db.phones.aggregate([
+	{
+		$group:{
+			_id: "$manufacturer",
+			categories: { $addToSet: "$category"}
+		}
+	}
+])
+```
+
+El output es el siguiente
+```bson
+{ "_id" : "Google", "categories" : [ "Phones", "Tablets" ] }
+{ "_id" : "Apple", "categories" : [ "Phones", "Tablets" ] }
+```
 
 
 
