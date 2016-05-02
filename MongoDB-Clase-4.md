@@ -151,7 +151,55 @@ db.phones.aggregate([
 { "_id" : { "maker" : "Apple" }, "max_price" : "3981.35" }
 ```
 
+## $project
 
+* Sirve para modelar objetos
+* Agregar Keys
+* Eliminar Keys
+* Cambiar los objetos
+* Aplicar funciones a las keys ($toUpper, $toLower, $add, $multiply)
+
+Por ejemplo
+
+```javascript
+db.phones.aggregate([
+	{
+		$project: {
+			_id: 0,
+			maker: { $toUpper: '$manufacturer'},
+			details: {
+				category :'$category',
+				price: { $multiply : ['$price',10]}
+			},
+			item: '$name'
+		}
+	}
+]);
+```
+y el output es por ejemplo
+
+```bson
+{ "maker" : "APPLE", "details" : { "category" : "Tablets", "price" : 37580.700000000004 }, "item" : "s6" }
+{ "maker" : "APPLE", "details" : { "category" : "Tablets", "price" : 35818.1 }, "item" : "iphone 6s" }
+{ "maker" : "APPLE", "details" : { "category" : "Tablets", "price" : 23306.100000000002 }, "item" : "iphone 6s" }
+{ "maker" : "GOOGLE", "details" : { "category" : "Tablets", "price" : 10620.699999999999 }, "item" : "iphone 6s" }
+{ "maker" : "GOOGLE", "details" : { "category" : "Tablets", "price" : 20129.8 }, "item" : "s6" }
+{ "maker" : "APPLE", "details" : { "category" : "Phones", "price" : 13888.599999999999 }, "item" : "iphone 6s" }
+{ "maker" : "GOOGLE", "details" : { "category" : "Tablets", "price" : 16517 }, "item" : "iphone 6s" }
+{ "maker" : "APPLE", "details" : { "category" : "Tablets", "price" : 17054.100000000002 }, "item" : "s6" }
+{ "maker" : "APPLE", "details" : { "category" : "Tablets", "price" : 30174.6 }, "item" : "iphone 6s" }
+{ "maker" : "GOOGLE", "details" : { "category" : "Tablets", "price" : 14172.8 }, "item" : "iphone 6s" }
+{ "maker" : "APPLE", "details" : { "category" : "Tablets", "price" : 21451.5 }, "item" : "iphone 6s" }
+{ "maker" : "APPLE", "details" : { "category" : "Phones", "price" : 35287.399999999994 }, "item" : "iphone 6s" }
+{ "maker" : "GOOGLE", "details" : { "category" : "Tablets", "price" : 34850.100000000006 }, "item" : "s6" }
+{ "maker" : "GOOGLE", "details" : { "category" : "Tablets", "price" : 35095.5 }, "item" : "s6" }
+{ "maker" : "APPLE", "details" : { "category" : "Tablets", "price" : 20186 }, "item" : "iphone 6s" }
+{ "maker" : "APPLE", "details" : { "category" : "Tablets", "price" : 17806.8 }, "item" : "s6" }
+{ "maker" : "GOOGLE", "details" : { "category" : "Phones", "price" : 19328.5 }, "item" : "s6" }
+{ "maker" : "APPLE", "details" : { "category" : "Phones", "price" : 29412.7 }, "item" : "iphone 6s" }
+{ "maker" : "GOOGLE", "details" : { "category" : "Tablets", "price" : 12795.8 }, "item" : "s6" }
+{ "maker" : "GOOGLE", "details" : { "category" : "Tablets", "price" : 37869.7 }, "item" : "iphone 6s" }
+```
 
 
 
