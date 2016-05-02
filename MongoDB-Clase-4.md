@@ -271,3 +271,35 @@ db.phones.aggregate([
 { "_id" : "Tablets", "cant" : 66 }
 { "_id" : "Phones", "cant" : 34 }
 ```
+
+Con $project podemos darle forma
+
+```javascript 
+db.phones.aggregate([
+	{
+		"$unwind": "$category"
+	},
+	{
+		"$group": {
+			_id:"$category",
+			cant: {$sum : 1}
+		}
+	},
+	{ 
+		"$sort":{ cant: -1}
+	},
+	{
+		"$project":{
+			_id:0,
+			category: "$_id",
+			cant:1
+		}
+	}
+])
+
+```
+
+```bson
+{ "cant" : 66, "category" : "Tablets" }
+{ "cant" : 34, "category" : "Phones" }
+```
