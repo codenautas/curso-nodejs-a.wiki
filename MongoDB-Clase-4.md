@@ -114,8 +114,23 @@ El output es el siguiente
 { "_id" : "Google", "categories" : [ "Phones", "Tablets" ] }
 { "_id" : "Apple", "categories" : [ "Phones", "Tablets" ] }
 ```
+También 
+```javascript
 
+db.phones.aggregate([
+	{
+		$group:{
+			_id: { maker: "$manufacturer" },
+			categories: { $addToSet: "$category"}
+		}
+	}
+])
+```
 
+```json
+{ "_id" : { "maker" : "Google" }, "categories" : [ "Phones", "Tablets" ] }
+{ "_id" : { "maker" : "Apple" }, "categories" : [ "Phones", "Tablets" ] }
+```
 
 
 
