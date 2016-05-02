@@ -226,3 +226,48 @@ db.phones.aggregate([
 	}
 ])
 ```
+
+## Ejemplo $unwind
+
+```javascript
+db.phones.aggregate([
+	{
+		"$unwind": "$category"
+	},
+	{
+		"$group": {
+			_id:"$category",
+			cant: {$sum : 1}
+		}
+	}
+])
+```
+Cuenta cuantas tables y telefonos hay.
+```bson
+{ "_id" : "Phones", "cant" : 34 }
+{ "_id" : "Tablets", "cant" : 66 }
+```
+
+Si agregamos $sort
+
+```javascript
+db.phones.aggregate([
+... {
+... "$unwind": "$category"
+... },
+... {
+... "$group": {
+... _id:"$category",
+... cant: {$sum : 1}
+... }
+... },
+... { 
+... "$sort":{ cant: -1}
+... }
+... ])
+```
+
+```bson
+{ "_id" : "Tablets", "cant" : 66 }
+{ "_id" : "Phones", "cant" : 34 }
+```
