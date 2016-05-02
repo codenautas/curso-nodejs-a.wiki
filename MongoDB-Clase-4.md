@@ -39,3 +39,24 @@ La query que nos trajo este resultado funciona de la siguiente manera.
 Cada aggregation query tiene un pipeline por el cual atraviesa la data de la query. En este caso el pipeline tiene una sola etapa con el operador $group. Se pueden agregar diferentes etapas con diferentes operadores.
 
 $group es la key de un objeto que contiene 2 propiedades _id y num. Al hacer estás definiendo una nueva collection en memoria donde el _id ahora va a ser el manufacturer y num el resultado de una operación. Con $manufacturer accedo a la variable de la collection phones y $sum es un operador, si recibe 1 hace un count y si recibe $price por ejemplo suma montos.
+
+El pipeline puede tener diferentes stages y en cualquier orden. Por ejemplo
+
+```javascript
+db.phones.aggregate([
+	{
+		$group: {}
+	},
+	{
+		$match:{}
+	},
+	{
+		$sort:{}
+	},
+	{
+		$project:{}
+	}
+])
+```
+
+
