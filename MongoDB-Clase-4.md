@@ -303,3 +303,8 @@ db.phones.aggregate([
 { "cant" : 66, "category" : "Tablets" }
 { "cant" : 34, "category" : "Phones" }
 ```
+
+
+## [Mapeo entre SQL y Aggregation Framework](https://docs.mongodb.org/manual/reference/sql-aggregation-comparison/)
+
+
