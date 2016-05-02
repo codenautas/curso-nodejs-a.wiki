@@ -85,14 +85,15 @@ Coloca todo lo que está en el pipeline a ese momento en una nueva colleciton
 
 ## Expresiones $group
 
-$sum 
-$avg
-$min
-$max
-$push
-$addToSet
-$first
-$last
+* $sum Suma o contador de una key
+* $avg Promedio de una key
+* $min Mínimo valor de una key
+* $max Máximo valor de una key
+* $push Agrega un elemento a un array
+* $addToSet Agrega un elemento a un array si este no existe
+* $first Toma el primer objeto de los objetos, solo tiene sentido si están ordenados
+* $last Toma el último objeto de los objetos
+
 
 
 
