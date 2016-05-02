@@ -213,3 +213,16 @@ db.phones.aggregate([
 	}
 ]);
 ```
+
+## $sort
+Se ordena con 1 ASC y -1 para DESC
+```javascript
+db.phones.aggregate([
+	{
+		"$sort":{
+	            "price":1
+	        }
+
+	}
+])
+```
