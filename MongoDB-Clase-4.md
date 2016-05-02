@@ -59,4 +59,47 @@ db.phones.aggregate([
 ])
 ```
 
+### $project
+Modifica documentos, les da la forma que necesitamos para pasos posteriores.
+
+### $match 
+Filtra los documentos del pipeline
+
+### $group
+Permite agrupar y usar funciones de agrupación como $sum $avg
+
+### $sort
+Permite ordernar los elementos del pipeline
+
+### skip
+Salta n elementos
+### limit
+Limita n elementos
+
+### [$unwind](https://docs.mongodb.org/manual/reference/operator/aggregation/unwind/)
+Explota un array para convertir cada elemento en un objeto para luego poder procesarlos con otras etapas
+
+### $out
+Coloca todo lo que está en el pipeline a ese momento en una nueva colleciton
+
+
+## Expresiones $group
+
+$sum 
+$avg
+$min
+$max
+$push
+$addToSet
+$first
+$last
+
+
+
+
+
+
+
+
+
 
