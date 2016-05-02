@@ -114,7 +114,7 @@ El output es el siguiente
 { "_id" : "Google", "categories" : [ "Phones", "Tablets" ] }
 { "_id" : "Apple", "categories" : [ "Phones", "Tablets" ] }
 ```
-También 
+También puedo hacer que el _id sea un objeto, la única condición es que sea único.
 ```javascript
 
 db.phones.aggregate([
