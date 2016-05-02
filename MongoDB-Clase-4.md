@@ -132,6 +132,8 @@ db.phones.aggregate([
 { "_id" : { "maker" : "Apple" }, "categories" : [ "Phones", "Tablets" ] }
 ```
 
+### Ejemplo $max
+Si quiero el precio más alto de cada fábrica.
 
 ```javascript
 db.phones.aggregate([
