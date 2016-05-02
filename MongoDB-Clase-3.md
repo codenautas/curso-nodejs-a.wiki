@@ -11,7 +11,9 @@
 
 
 [MongoDB Collection Methods v3.2](https://docs.mongodb.org/manual/reference/method/js-collection/)
+
 [MongoDB Explain Results](https://docs.mongodb.org/manual/reference/explain-results/)
+
 ```javascript
 db.hotels.find().explain({queryPlanner:"executionStats"})
 ```
