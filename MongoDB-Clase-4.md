@@ -15,7 +15,7 @@ db.phones.aggregate([
 ]);
 ```
 Hay una collection phones que posee objetos como este
-```json
+```bson
 {
 	"_id" : ObjectId("57279581293b3094d0bb3c70"),
 	"price" : "3786.97",
