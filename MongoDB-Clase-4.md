@@ -201,5 +201,15 @@ y el output es por ejemplo
 { "maker" : "GOOGLE", "details" : { "category" : "Tablets", "price" : 37869.7 }, "item" : "iphone 6s" }
 ```
 
+## $match
 
-
+Filtra como si fuera el find 
+```javascript
+db.phones.aggregate([
+	{
+		$match: {
+			"manufacturer" : "Apple"
+		}
+	}
+]);
+```
