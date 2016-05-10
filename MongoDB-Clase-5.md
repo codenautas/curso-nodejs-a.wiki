@@ -24,15 +24,21 @@ app.use(session({
     })
 }));
 
-
-
-app.get("/signup",function(req,res){
-
+app.get("/visitas",function(req,res){
+    res.json(req.session.count);
 });
 
 app.get("/login",function(req,res){
-    res.send("hola");
+    if( req.session ){
+        if(req.session.count){
+            req.session.count++;
+        }else{
+            req.session.count = 1;
+        }
+    }
+    res.send("/login");
 });
+
 
 app.listen(3000,function(){
     console.log("Server up");
