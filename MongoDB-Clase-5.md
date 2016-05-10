@@ -60,3 +60,5 @@ var utils = require("./lib/utils");
 var unaPassEnctryptada = utils.encrypt("password");
 ```
 
+La lib para crear una session de express y mongo
+https://github.com/kcbanner/connect-mongo
