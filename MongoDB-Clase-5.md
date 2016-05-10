@@ -37,3 +37,19 @@ app.listen(3000,function(){
     console.log("Server up");
 });
 ```
+
+
+Para Encriptar
+```javascript
+"use strict";
+const crypto = require("crypto");
+module.exports = {
+    encrypt: (toEncrypt) => crypto.createHash("sha1").update(toEncrypt).digest("hex")
+};
+```
+
+```javascript
+var utils = require("./lib/utils");
+var unaPassEnctryptada = utils.encrypt("password");
+```
+
