@@ -1,5 +1,5 @@
 ## Replication
-
+1. 
 El sistema de Replicas de mongodb sirve para obtener mayor durabilidad de los datos, poder manejar situaciones de Disaster recovery y tener alta disponibilidad(HA).
 
 Se trata de tener copias redundantes de las bases de datos a través de múltiples equipos(físicos o virtuales). Al momento de insertar, actualizar o eliminar un documento, esta operación se replica en todos los miembros del replica set.
@@ -97,9 +97,9 @@ Puedo considera que una operación está completa si está solo en el primary o 
 
 Opciones de Write Concern
 1. no call to getLastError
-2. w:1
-3. w:'majority'
-4. w: 3 (all members)
+1. w:1
+1. w:'majority'
+1. w: 3 (all members)
 
 ### Ejercicios
 * Crear un replica set llamado personasRS con 3 miembros, 1 primary, 1 secundario y 1 arbitro.
