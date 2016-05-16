@@ -7,4 +7,7 @@ Se trata de tener copias redundantes de las bases de datos a través de múltipl
 #### Modelo de Replica Set
 ![MongoDB Replica Set](https://docs.mongodb.com/v3.0/_images/replica-set-read-write-operations-primary.png)
 
-En mongdb la replicación es asincrónica, cuando se hace un write sobre una instancia Master de mongodb.
+Como se ve en la imágen, una configuración base de un replica set contiene como mínimo 3 instancias de mongod, una como master y dos instancias como secondary. Los writes solo se hacen contra un primary y se puede leer de cualquiera de las instancias. En mongdb la replicación es asincrónica, es decir que se puede consultar contra un secundario y aún tener data antigua.
+
+Solo puede haber un master en un replica set y siempre tiene que haber 3 o mas procesos miembros de un replica set.
+
