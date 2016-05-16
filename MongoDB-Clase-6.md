@@ -127,6 +127,8 @@ https://docs.mongodb.com/v3.0/core/replication-introduction/
 Otro tutorial para crear un replica set
 http://www.tutorialspoint.com/mongodb/mongodb_replication.htm
 
+Write Concern Concepts
+https://docs.mongodb.com/v3.0/reference/write-concern/
 
 
 
