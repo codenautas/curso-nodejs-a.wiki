@@ -63,3 +63,15 @@ use local
 show collections
 //Se pueden ver todas las collections asociadas a la replica
 ```
+
+### Generar un failover
+```bash
+ps -aux | grep mongod
+# buscar el pid que tiene el primary(usar el puerto)
+kill {pid}
+```
+
+
+
+
+
