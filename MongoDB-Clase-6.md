@@ -17,6 +17,11 @@ Las instancias hacen un heartbeat contra las demás para saber si está disponib
 
 Cuando se hace una operación de writes, el primary no envía una copia de la data sino que registra la operación en una collection llamada oplog. El primary envía la operación a los secondaries y estos la ejecutan obteniendo el mismo dataset.
 
+## Arbiter
+En el caso de que queramos tener 2 servers que almacenen el dataset en el replica set, se puede utilizar un servidor que solo sirve para votar cuando hay una elección, pero este no puede ser primary ni almacenar datos. Este servidor se llama Arbitro.
+
+[https://docs.mongodb.com/v3.0/_images/replica-set-primary-with-secondary-and-arbiter.png](Arbiter)
+
 ## Failover Automático
 Cuando se cae un servidor secondary, y vuelve a activarse, se resincroniza con el primary.
 Cuando se cae un servidor primary, los servidores secundarios lo ven en el monitor y se realiza una votación para determinar un nuevo servidor primary.
@@ -29,8 +34,12 @@ Los drivers tienen que tener la lista de todos los miembros del replica set para
 
 El failover toma un pequeño tiempo, aproximadamente ~10 segundos.
 
-### Recovery
+## Recovery
 Si un primary que se cayó vuelve a ser visible (volvió de un corte de luz, o se ve en la red), lo que hace mongodb si se quedó pendiente de enviar writes a los secundarios, se crea una carpeta rollback para sincronizarse con el nuevo primary, de esta manera podemos ver las diferencias y decidir como dba si queremos insertar esos objetos o no.
 
- 
+## Replica Set Status
+Puedo ver los miembros del replica set con sus respectivos hosts, estados, nombres, optime(que tan actualizado al oplog está), que tipo de instancia es (Primary, Secondary, Arbiter)
+```javascript
+rs.status()
+```
 
