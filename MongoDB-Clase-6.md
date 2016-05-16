@@ -17,7 +17,11 @@ Las instancias hacen un heartbeat contra las demás para saber si está disponib
 
 Cuando se hace una operación de writes, el primary no envía una copia de la data sino que registra la operación en una collection llamada oplog. El primary envía la operación a los secondaries y estos la ejecutan obteniendo el mismo dataset.
 
+## Failover Automático
+Cuando se cae un servidor secondary, y vuelve a activarse, se resincroniza con el primary.
+Cuando se cae un servidor primary, los servidores secundarios lo ven en el monitor y se realiza una votación para determinar un nuevo servidor primary.
+Cuando hay una partición de red (las instancias están arriba pero no se ven entre ellas) hay que tener en cuenta a donde el apunta el cliente, ya que pueden haber inconsistencias.
+En todos los casos donde hay una votación se tiene que tener en cuenta el concepto de consenso o mayoría, siempre tiene que haber 2/3 votos.
 
- 
 
 
