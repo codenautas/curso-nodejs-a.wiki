@@ -48,6 +48,15 @@ rs.conf //Para ver a donde accede para la conf
 rs.conf()
 rs.status() //Para ver el estado actual del replica set.
 
+rs.initiate(config)//inicia un replica set
+
+rs.reconfig(config)//si hay un cambio en los miembros, se carga nuevamente el config generando una nueva versión
+rs.help()//Ayuda del replica set
+db.isMaster()//Se ve los hosts secundarios.
+
+rs.add()//Agrega un nuevo host member
+rs.stepDown(n)//baja una instancia de la replica por x tiempo
+
 use local 
 show collections
 //Se pueden ver todas las collections asociadas a la replica
