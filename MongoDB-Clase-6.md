@@ -23,5 +23,5 @@ Cuando se cae un servidor primary, los servidores secundarios lo ven en el monit
 Cuando hay una partición de red (las instancias están arriba pero no se ven entre ellas) hay que tener en cuenta a donde el apunta el cliente, ya que pueden haber inconsistencias.
 En todos los casos donde hay una votación se tiene que tener en cuenta el concepto de consenso o mayoría, siempre tiene que haber 2/3 votos.
 
-
+![Failover](https://docs.mongodb.com/v3.0/_images/replica-set-trigger-election.png)
 
