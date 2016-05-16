@@ -57,6 +57,8 @@ db.isMaster()//Se ve los hosts secundarios.
 rs.add()//Agrega un nuevo host member
 rs.stepDown(n)//baja una instancia de la replica por x tiempo
 
+rs.slaveOk() //Sirve para cuando ingresamos a una instancia de tipo secondary y queremos hacer consultas, por default no mongodb no nos deja. 
+
 use local 
 show collections
 //Se pueden ver todas las collections asociadas a la replica
