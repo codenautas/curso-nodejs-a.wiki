@@ -94,3 +94,26 @@ Para hacer esto hay que especificar la propiedad readPreference y activar el sla
 ## Write Concern
 Se puede definir cuando se considera completa una operación de escritura. Para esto existe el Write Concern. 
 Puedo considera que una operación está completa si está solo en el primary o si está en al menos 2 servers, o en la mayoría de servers. Hasta que no se cumpla este write concern, no se considera finalizada la operación.
+
+Opciones de Write Concern
+1) no call to getLastError
+2) w:1
+3) w:'majority'
+4) w: 3 (all members)
+
+Ejercicio
+Crear un replica set llamado personasRS con 3 miembros, 1 primary, 1 secundario y 1 arbitro.
+Crear una API con express.js y mongojs que contenga una librería Persona que obtenga los datos del replica set.
+Crear 3 métricas acerca de la collection persona. 
+
+Para crear un replica set
+https://docs.mongodb.com/v3.0/tutorial/deploy-replica-set/
+
+Introducción a los replica set
+https://docs.mongodb.com/v3.0/core/replication-introduction/
+
+Otro tutorial para crear un replica set
+http://www.tutorialspoint.com/mongodb/mongodb_replication.htm
+
+
+
