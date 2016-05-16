@@ -74,9 +74,21 @@ Luego en la consola de mongodb
 ```javascript
 rs.status()//Se van a poder ver los cambios del replica set.
 ```
+Se puede ver el log con los cambios de secondary a primary por la elección. También se puede ver cuando la instancia crashea.
+Para ver el log, se puede acceder al archivo directamente o desde la consola de mongodb
+```bash
+show log 
+```
+### Read preference
 
+Si siempre consulto al primary voy a obtener la data actualizada siempre. Pero puede que haya casos donde puedo evitar consultar siempre al primary. Hay buenas razones para leer de un secondary, por ejemplo para separar los reportes de ciertos datos, para tener alta disponibilidad durante el fail over, para disminuir la latencia (se lee del mas cercano).
+Para hacer esto hay que especificar la propiedad readPreference y activar el slaveOk.
 
-
-
+## Read Preference Options
+   * primary (default) Conviene en realtime apps, cuando necesito 100% de data actualizada
+   * primaryPreferred (intenta usar el primary si no puede, va al secondary) 
+   * secondary (siempre usa el secondary) Para análisis y reportes.
+   * secondaryPreferred (usa el secondary, si no está disponible usa el primary)
+   * nearest (usa el mas cercano en termino de latency-ping) //Cuando da lo mismo quien resuelve, prefiero que se resulva lo más rápido posible.
 
 
