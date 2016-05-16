@@ -1,5 +1,5 @@
 ## Replication
-1. 
+
 El sistema de Replicas de mongodb sirve para obtener mayor durabilidad de los datos, poder manejar situaciones de Disaster recovery y tener alta disponibilidad(HA).
 
 Se trata de tener copias redundantes de las bases de datos a través de múltiples equipos(físicos o virtuales). Al momento de insertar, actualizar o eliminar un documento, esta operación se replica en todos los miembros del replica set.
