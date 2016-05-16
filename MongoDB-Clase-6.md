@@ -25,3 +25,12 @@ En todos los casos donde hay una votación se tiene que tener en cuenta el conce
 
 ![Failover](https://docs.mongodb.com/v3.0/_images/replica-set-trigger-election.png)
 
+Los drivers tienen que tener la lista de todos los miembros del replica set para poder conectarse al primary correspondiente.
+
+El failover toma un pequeño tiempo, aproximadamente ~10 segundos.
+
+### Recovery
+Si un primary que se cayó vuelve a ser visible (volvió de un corte de luz, o se ve en la red), lo que hace mongodb si se quedó pendiente de enviar writes a los secundarios, se crea una carpeta rollback para sincronizarse con el nuevo primary, de esta manera podemos ver las diferencias y decidir como dba si queremos insertar esos objetos o no.
+
+ 
+
