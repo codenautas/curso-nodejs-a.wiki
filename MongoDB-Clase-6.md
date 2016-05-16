@@ -70,6 +70,11 @@ ps -aux | grep mongod
 # buscar el pid que tiene el primary(usar el puerto)
 kill {pid}
 ```
+Luego en la consola de mongodb
+```javascript
+rs.status()//Se van a poder ver los cambios del replica set.
+```
+
 
 
 
