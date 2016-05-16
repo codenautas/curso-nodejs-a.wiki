@@ -104,7 +104,18 @@ Opciones de Write Concern
 Ejercicio
 Crear un replica set llamado personasRS con 3 miembros, 1 primary, 1 secundario y 1 arbitro.
 Crear una API con express.js y mongojs que contenga una librería Persona que obtenga los datos del replica set.
-Crear 3 métricas acerca de la collection persona. 
+Crear 3 métricas acerca de la collection persona y colocarlas en un monitor que se ejecute cada 10 segundos.
+
+Crear un script que agregue cada 5 segundos una persona random.
+
+Con el driver de mongojs seteado como secondary
+
+Probar los siguientes escenarios
+  * Bajar un secundario ( rs.stepDown(10) ), esperar 10 segundos y luego levantarlo. Cómo funciona?
+  * Bajar el primary, esperar 2 segundos, como funciona, luego subir el primary. Tienen las misma data todos?
+  * Dejar solo 1 miembro de los 3 activo. Hay algún primary? Revisar el log de cada instancia de mongodb.
+ 
+Probar los escenarios anteriores pero con el driver seteado como primary.
 
 Para crear un replica set
 https://docs.mongodb.com/v3.0/tutorial/deploy-replica-set/
@@ -114,6 +125,8 @@ https://docs.mongodb.com/v3.0/core/replication-introduction/
 
 Otro tutorial para crear un replica set
 http://www.tutorialspoint.com/mongodb/mongodb_replication.htm
+
+
 
 
 
