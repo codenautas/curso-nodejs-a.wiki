@@ -42,4 +42,13 @@ Puedo ver los miembros del replica set con sus respectivos hosts, estados, nombr
 ```javascript
 rs.status()
 ```
+## Replica Sets Comands
+```javascript
+rs.conf //Para ver a donde accede para la conf
+rs.conf()
+rs.status() //Para ver el estado actual del replica set.
 
+use local 
+show collections
+//Se pueden ver todas las collections asociadas a la replica
+```
