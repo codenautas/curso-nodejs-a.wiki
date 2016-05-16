@@ -101,12 +101,12 @@ Opciones de Write Concern
 3) w:'majority'
 4) w: 3 (all members)
 
-Ejercicio
-Crear un replica set llamado personasRS con 3 miembros, 1 primary, 1 secundario y 1 arbitro.
-Crear una API con express.js y mongojs que contenga una librería Persona que obtenga los datos del replica set.
-Crear 3 métricas acerca de la collection persona y colocarlas en un monitor que se ejecute cada 10 segundos.
+### Ejercicio
+* Crear un replica set llamado personasRS con 3 miembros, 1 primary, 1 secundario y 1 arbitro.
+* Crear una API con express.js y mongojs que contenga una librería Persona que obtenga los datos del replica set.
+* Crear 3 métricas acerca de la collection persona y colocarlas en un monitor que se ejecute cada 10 segundos.
 
-Crear un script que agregue cada 5 segundos una persona random.
+* Crear un script que agregue cada 5 segundos una persona random.
 
 Con el driver de mongojs seteado como secondary
 
