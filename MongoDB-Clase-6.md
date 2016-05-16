@@ -13,6 +13,9 @@ Solo puede haber un primary en un replica set y siempre tiene que haber 3 o mas 
 
 ![Comunicación entre primary y secondaries](https://docs.mongodb.com/v3.0/_images/replica-set-primary-with-two-secondaries.png)
 
-Las instancias hacen un heartbeat contra las demás para saber si está disponible el master, en caso de que no haya respuesta, se genera una elección para definir un nuevo primary.
+Las instancias hacen un heartbeat contra las demás para saber si está disponible el primary, en caso de que no haya respuesta, se genera una elección para definir un nuevo primary.
+
+Cuando se hace una operación de writes, el primary no envía una copia de la data sino que registra la operación en una collection llamada oplog. El master envía la operación a los secondaries y estos la ejecutan obteniendo el mismo dataset.
+ 
 
 
