@@ -97,9 +97,9 @@ Puedo considera que una operación está completa si está solo en el primary o 
 
 Opciones de Write Concern
 1. no call to getLastError
-1. w:1
-1. w:'majority'
-1. w: 3 (all members)
+2. w:1
+3. w:'majority'
+4. w: 3 (all members)
 
 ### Ejercicios
 * Crear un replica set llamado personasRS con 3 miembros, 1 primary, 1 secundario y 1 arbitro.
