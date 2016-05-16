@@ -89,6 +89,8 @@ Para hacer esto hay que especificar la propiedad readPreference y activar el sla
    * primaryPreferred (intenta usar el primary si no puede, va al secondary) 
    * secondary (siempre usa el secondary) Para análisis y reportes.
    * secondaryPreferred (usa el secondary, si no está disponible usa el primary)
-   * nearest (usa el mas cercano en termino de latency-ping) //Cuando da lo mismo quien resuelve, prefiero que se resulva lo más rápido posible.
+   * nearest (usa el mas cercano en termino de latency-ping) //Cuando da lo mismo quien resuelve, prefiero que se resuelva lo más rápido posible.
 
-
+## Write Concern
+Se puede definir cuando se considera completa una operación de escritura. Para esto existe el Write Concern. 
+Puedo considera que una operación está completa si está solo en el primary o si está en al menos 2 servers, o en la mayoría de servers. Hasta que no se cumpla este write concern, no se considera finalizada la operación.
