@@ -162,4 +162,19 @@ rs.initiate({
 })
 ```
 
+#### Opciones que se pueden setear en un config object de la replica set
 
+```javascript
+{ _id: "repl", version: 1, protocolVersion: 1, 
+members: [ 
+{ _id: 0,
+ host: "Oscars-MacBook-Pro.local:27030",
+  arbiterOnly: false, 
+  buildIndexes: true,
+  hidden: false,
+  priority: 1.0,
+   tags: {},
+    slaveDelay: 0,
+     votes: 1 } ]
+, settings: { chainingAllowed: true, heartbeatIntervalMillis: 2000, heartbeatTimeoutSecs: 10, electionTimeoutMillis: 10000, getLastErrorModes: {}, getLastErrorDefaults: { w: 1, wtimeout: 0 } } }
+```
