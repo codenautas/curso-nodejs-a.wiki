@@ -168,7 +168,7 @@ rs.initiate({
 { _id: "repl", version: 1, protocolVersion: 1, 
 members: [ 
 { _id: 0,
- host: "Oscars-MacBook-Pro.local:27030",
+ host: "127.0.0.1:27030",
   arbiterOnly: false, 
   buildIndexes: true,
   hidden: false,
