@@ -131,4 +131,35 @@ Write Concern Concepts
 https://docs.mongodb.com/v3.0/reference/write-concern/
 
 
+### Iniciar un replica set
+Es necesario crear una carpeta por cada uno de las instancias de mongodb. El nombre de la replica debe ser el mismo
+
+```bash
+mongod --replSet "repl" --dbpath=rs1 --port 27030
+mongod --replSet "repl" --dbpath=rs2 --port 27031
+mongod --replSet "repl" --dbpath=rs3 --port 27032
+```
+
+```javascript
+rs.initiate({
+   "_id" : "repl",
+   "version" : 1,
+   "members" : [
+      {
+         "_id" : 0,
+         "host" : "127.0.0.1:27030"
+      },
+      {
+         "_id" : 1,
+         "host" : "127.0.0.1:27031"
+      },
+      {
+      	"_id" : 2,
+         "host" : "127.0.0.1:27032"
+
+      }
+   ]
+})
+```
+
 
