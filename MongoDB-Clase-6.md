@@ -173,8 +173,17 @@ members: [
   buildIndexes: true,
   hidden: false,
   priority: 1.0,
-   tags: {},
-    slaveDelay: 0,
-     votes: 1 } ]
-, settings: { chainingAllowed: true, heartbeatIntervalMillis: 2000, heartbeatTimeoutSecs: 10, electionTimeoutMillis: 10000, getLastErrorModes: {}, getLastErrorDefaults: { w: 1, wtimeout: 0 } } }
+  tags: {},
+  slaveDelay: 0,
+  votes: 1 
+} ]
+, settings: { 
+   chainingAllowed: true,
+   heartbeatIntervalMillis: 2000, 
+   heartbeatTimeoutSecs: 10, 
+   electionTimeoutMillis: 10000, 
+   getLastErrorModes: {}, 
+   getLastErrorDefaults: { w: 1, wtimeout: 0 }
+ }
+}
 ```
