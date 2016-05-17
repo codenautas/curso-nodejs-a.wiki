@@ -187,3 +187,9 @@ members: [
  }
 }
 ```
+
+#### MongoDB string connection para replica set
+```javascript
+const db = mongojs('host:puerto,otrohost:puerto,untercerhost:puerto/unaDB?slaveOk=true', ['mycollection'])
+```
+
