@@ -66,22 +66,112 @@ Total de procesos
 
 Creando el cluster
 
-Crear un archivo run.sh
+En Windows creo un archivo run.bat con cualquier editor de texto
+
+En Linux o Mac, creo un archivo run.sh 
 ```bash
 vim run.sh
 ```
 
+Colocamos el siguiente script
+
 ```bash
+mkdir -p a0
+mkdir -p a1
+mkdir -p a2
+mkdir -p b0
+mkdir -p b1
+mkdir -p b2
+mkdir -p c0
+mkdir -p c1
+mkdir -p c2
+mkdir -p d0
+mkdir -p d1
+mkdir -p d2
 
+mkdir -p cfg0
+mkdir -p cfg1
+mkdir -p cfg2
 
+# Config Servers - Ports [26050 - 26052]
+mongod --configsvr --dbpath cfg0 --port 26050 --fork --logpath cfg0.log --logappend
+mongod --configsvr --dbpath cfg1 --port 26051 --fork --logpath cfg1.log --logappend
+mongod --configsvr --dbpath cfg2 --port 26052 --fork --logpath cfg1.log --logappend
+
+# Shard Servers ( --smallfiles y --oplogSize son para localhost, en prod quitarlos)
+
+# ReplicaSet a - Ports [27000 - 27002]
+mongod --shardsvr --replSet a --dbpath a0 --logpath a0.log --port 27000 --fork --logappend --smallfiles --oplogSize 50
+mongod --shardsvr --replSet a --dbpath a1 --logpath a1.log --port 27001 --fork --logappend --smallfiles --oplogSize 50
+mongod --shardsvr --replSet a --dbpath a2 --logpath a2.log --port 27002 --fork --logappend --smallfiles --oplogSize 50
+
+# ReplicaSet b - Ports [27100 - 27102]
+mongod --shardsvr --replSet b --dbpath b0 --logpath b0.log --port 27100 --fork --logappend --smallfiles --oplogSize 50
+mongod --shardsvr --replSet b --dbpath b1 --logpath b1.log --port 27101 --fork --logappend --smallfiles --oplogSize 50
+mongod --shardsvr --replSet b --dbpath b2 --logpath b2.log --port 27102 --fork --logappend --smallfiles --oplogSize 50
+
+# ReplicaSet c - Ports [27200 - 27202]
+mongod --shardsvr --replSet c --dbpath c0 --logpath c0.log --port 27200 --fork --logappend --smallfiles --oplogSize 50
+mongod --shardsvr --replSet c --dbpath c1 --logpath c1.log --port 27201 --fork --logappend --smallfiles --oplogSize 50
+mongod --shardsvr --replSet c --dbpath c2 --logpath c2.log --port 27202 --fork --logappend --smallfiles --oplogSize 50
+
+# ReplicaSet d - Ports [27300 - 27302]
+mongod --shardsvr --replSet d --dbpath d0 --logpath d0.log --port 27300 --fork --logappend --smallfiles --oplogSize 50
+mongod --shardsvr --replSet d --dbpath d1 --logpath d1.log --port 27301 --fork --logappend --smallfiles --oplogSize 50
+mongod --shardsvr --replSet d --dbpath d2 --logpath d2.log --port 27302 --fork --logappend --smallfiles --oplogSize 50
+
+# Mongos processes (No usar localhost, usar un nombre como configsrv.misservers.com)
+mongos --configdb localhost:26050,localhost:26051,localhost:26052 --fork --logappend --logpath mongos0.log #puerto default 27017
+mongos --configdb localhost:26050,localhost:26051,localhost:26052 --fork --logappend --logpath mongos1.log --port 26061
+mongos --configdb localhost:26050,localhost:26051,localhost:26052 --fork --logappend --logpath mongos2.log --port 26062
+mongos --configdb localhost:26050,localhost:26051,localhost:26052 --fork --logappend --logpath mongos3.log --port 26063
 ```
 
-```javascript
+Le damos permisos de ejecución (Linux o Mac)
 
+```bash
+chmod +x run.sh
 ```
 
+Si estamos en Linux o Mac, podemos agregar un tail para cada log y también mostrar los procesos corriendo
 
+```bash
+## Solo en Linux o Mac
 
+echo ps -A | grep mongod
+
+echo
+tail -n 1 a0.log
+
+echo
+tail -n 1 log.cfg0
+tail -n 1 log.cfg1
+tail -n 1 log.cfg2
+
+echo 
+tail -n 1 a0.log
+tail -n 1 a0.log
+tail -n 1 a0.log
+
+tail -n 1 b0.log
+tail -n 1 b1.log
+tail -n 1 b2.log
+
+tail -n 1 c0.log
+tail -n 1 c1.log
+tail -n 1 c2.log
+
+tail -n 1 d0.log
+tail -n 1 d1.log
+tail -n 1 d2.log
+
+echo
+tail -n 1 mongos0.log
+tail -n 1 mongos1.log
+tail -n 1 mongos2.log
+tail -n 1 mongos3.log
+
+```
 
 
 
