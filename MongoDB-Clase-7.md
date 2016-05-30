@@ -168,9 +168,33 @@ tail -n 1 mongos1.log
 tail -n 1 mongos2.log
 tail -n 1 mongos3.log
 
-
-
 ```
+
+Los procesos están iniciados pero todavía no está configurado el replica set.
+
+Veamos los metadatos de los config server
+```bash
+mongo
+use config
+show collections
+
+actionlog
+chunks
+lockpings
+locks
+mongos
+settings
+shards
+tags
+version
+```
+
+
+
+
+
+
+
 
 
 
