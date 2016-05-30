@@ -94,9 +94,9 @@ mkdir -p cfg1
 mkdir -p cfg2
 
 # Config Servers - Ports [26050 - 26052]
-mongod --configsvr --dbpath cfg0 --port 26050 --fork --logpath cfg0.log --logappend
-mongod --configsvr --dbpath cfg1 --port 26051 --fork --logpath cfg1.log --logappend
-mongod --configsvr --dbpath cfg2 --port 26052 --fork --logpath cfg1.log --logappend
+mongod --configsvr --replSet configReplSet --port 26050 --dbpath cfg0 --fork --logappend --smallfiles --oplogSize 50 --logpath cfg0.log
+mongod --configsvr --replSet configReplSet --port 26051 --dbpath cfg1 --fork --logappend --smallfiles --oplogSize 50 --logpath cfg1.log
+mongod --configsvr --replSet configReplSet --port 26052 --dbpath cfg2 --fork --logappend --smallfiles --oplogSize 50 --logpath cfg2.log
 
 # Shard Servers ( --smallfiles y --oplogSize son para localhost, en prod quitarlos)
 
@@ -121,10 +121,10 @@ mongod --shardsvr --replSet d --dbpath d1 --logpath d1.log --port 27301 --fork -
 mongod --shardsvr --replSet d --dbpath d2 --logpath d2.log --port 27302 --fork --logappend --smallfiles --oplogSize 50
 
 # Mongos processes (No usar localhost, usar un nombre como configsrv.misservers.com)
-mongos --configdb localhost:26050,localhost:26051,localhost:26052 --fork --logappend --logpath mongos0.log #puerto default 27017
-mongos --configdb localhost:26050,localhost:26051,localhost:26052 --fork --logappend --logpath mongos1.log --port 26061
-mongos --configdb localhost:26050,localhost:26051,localhost:26052 --fork --logappend --logpath mongos2.log --port 26062
-mongos --configdb localhost:26050,localhost:26051,localhost:26052 --fork --logappend --logpath mongos3.log --port 26063
+mongos --configdb configReplSet/Oscars-MacBook-Pro.local:26050,Oscars-MacBook-Pro.local:26051,Oscars-MacBook-Pro.local:26052 --fork --logappend --logpath mongos0.log #puerto default 27017
+mongos --configdb configReplSet/Oscars-MacBook-Pro.local:26050,Oscars-MacBook-Pro.local:26051,Oscars-MacBook-Pro.local:26052 --fork --logappend --logpath mongos1.log --port 26061
+mongos --configdb configReplSet/Oscars-MacBook-Pro.local:26050,Oscars-MacBook-Pro.local:26051,Oscars-MacBook-Pro.local:26052 --fork --logappend --logpath mongos2.log --port 26062
+mongos --configdb configReplSet/Oscars-MacBook-Pro.local:26050,Oscars-MacBook-Pro.local:26051,Oscars-MacBook-Pro.local:26052 --fork --logappend --logpath mongos3.log --port 26063
 ```
 
 Le damos permisos de ejecución (Linux o Mac)
@@ -170,7 +170,21 @@ tail -n 1 mongos3.log
 
 ```
 
-Los procesos están iniciados pero todavía no está configurado el replica set.
+Los procesos están iniciados pero todavía no está configurado el replica set del config srv y de las db.
+
+Para el config server
+
+```javascript
+rs.initiate( {
+   _id: "configReplSet",
+   configsvr: true,
+   members: [
+      { _id: 0, host: "Oscars-MacBook-Pro.local:26050" },
+      { _id: 1, host: "Oscars-MacBook-Pro.local:26051" },
+      { _id: 2, host: "Oscars-MacBook-Pro.local:26052" }
+   ]
+} )
+```
 
 Veamos los metadatos de los config server
 ```bash
@@ -203,8 +217,8 @@ mongod --port 27000
 ```javascript
 rs.initiate()
 rs.status()
-rs.add("localhost:27001")
-rs.add("localhost:27002")
+rs.add("Oscars-MacBook-Pro.local:27001")
+rs.add("Oscars-MacBook-Pro.local:27002")
 rs.conf()
 rs.status()
 ```
@@ -217,7 +231,7 @@ sh.help()
 Agrego el shard
 
 ```javascript
-sh.addShard("a/localhost:27000")
+sh.addShard("a/Oscars-MacBook-Pro.local:27000")
 sh.status()
 ```
 
@@ -227,12 +241,12 @@ mongod --port 27100
 ```
 ```javascript
 rs.initiate()
-rs.add("localhost:27101")
-rs.add("localhost:27102")
+rs.add("Oscars-MacBook-Pro.local:27101")
+rs.add("Oscars-MacBook-Pro.local:27102")
 rs.status()
 ```
 ```javascript
-sh.addShard("b/localhost:27100")
+sh.addShard("b/Oscars-MacBook-Pro.local:27100")
 sh.status()
 ```
 
@@ -241,12 +255,12 @@ mongod --port 27200
 ```
 ```javascript
 rs.initiate()
-rs.add("localhost:27201")
-rs.add("localhost:27202")
+rs.add("Oscars-MacBook-Pro.local:27201")
+rs.add("Oscars-MacBook-Pro.local:27202")
 rs.status()
 ```
 ```javascript
-sh.addShard("c/localhost:27200")
+sh.addShard("c/Oscars-MacBook-Pro.local:27200")
 sh.status()
 ```
 ```bash
@@ -254,12 +268,12 @@ mongod --port 27300
 ```
 ```javascript
 rs.initiate()
-rs.add("localhost:27301")
-rs.add("localhost:27302")
+rs.add("Oscars-MacBook-Pro.local:27301")
+rs.add("Oscars-MacBook-Pro.local:27302")
 rs.status()
 ```
 ```javascript
-sh.addShard("d/localhost:27300")
+sh.addShard("d/Oscars-MacBook-Pro.local:27300")
 sh.status()
 ```
 
