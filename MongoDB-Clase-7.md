@@ -272,6 +272,41 @@ use config
 db.shards.find().pretty()
 ```
 
+### Habilitar la shard collection
+Por default no hay seteada una shard key.
+Hay que elegir una de forma correcta para la división que queramos.
+
+Hay que agregar una base de datos a alguna replica (a en nuestro caso),usar mongorestore o mongoimport.
+
+Luego ingresar al mongos y ejecutar
+```javascript
+sh.enableSharding("unadb")
+
+sh.status() //partioning = true
+```
+
+```javascript
+sh.shardCollection("unadb.unacollection",{_id:1},true) //namespace collection, shard key, true o false si es unique
+
+sh.status()
+```
+
+Se pueden ver los chunks en cada shard. Para que existan varios chunks es necesario crear la suficiente data como para pasar 60MB.
+
+```javascript
+for(var i =0; i< 100000;i++){
+   db.unacoll.insert({x:i,y:3,z:"test                    bigger"})
+}
+db.unacoll.stats()
+```
+Con las stats puedo ver los nchunks y los shards.
+
+
+
+
+
+
+
 
 
 
