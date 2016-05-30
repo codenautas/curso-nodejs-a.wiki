@@ -45,6 +45,18 @@ Balancea los shards,(busca las diferencias). Es costosa por la transmisión de d
 
 Supongamos que el Shard00 tiene un montón de data. Se puede migrar un chunk del Shard00 al Shard01. Los datos siguen disponibles mientras se hace la migración.
 
+### Processes
+
+Cada Shard tiene un mongod como mínimo. Si hay replica set, cant de replicas = mongod.
+Tiene que haber al menos 1 config server. (3 en producción por recomendación). Son mongod almacenando metadata acerca del sharding(chunks)
+mongos. Brinda el acceso a los clientes y coordina los llamados entre los config servers y los mongod's
+
+mongos no tiene datafiles, funciona como un load balancer.
+
+Si se cae un config server, no se puede escribir más metadata(no se pueden hacer migraciones) pero se puede seguir leyendo, por lo que el cluster sigue disponible.
+
+
+
 
 
 
