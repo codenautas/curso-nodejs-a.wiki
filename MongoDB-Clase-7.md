@@ -263,6 +263,15 @@ sh.addShard("d/localhost:27300")
 sh.status()
 ```
 
+Me conecto a mongos
+
+```bash
+mongo
+
+use config
+db.shards.find().pretty()
+```
+
 
 
 
