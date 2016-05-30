@@ -55,6 +55,17 @@ mongos no tiene datafiles, funciona como un load balancer.
 
 Si se cae un config server, no se puede escribir más metadata(no se pueden hacer migraciones) pero se puede seguir leyendo, por lo que el cluster sigue disponible.
 
+Cluster Setup
+* ¿Cuántos shards? En el ejemplo 4
+* ¿Cuántas replicas voy a crear? 3 (1 primary, 1 secondary y 1 árbitro)
+
+Total de procesos
+1 mongos process (puedo levantar los que quiero, son stateless)
+1 config server (3 para prod)
+12 mongod (4 shards * 3 replicas)
+
+
+
 
 
 
