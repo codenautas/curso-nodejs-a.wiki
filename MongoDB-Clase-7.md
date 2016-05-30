@@ -141,12 +141,9 @@ Si estamos en Linux o Mac, podemos agregar un tail para cada log y también most
 echo ps -A | grep mongod
 
 echo
-tail -n 1 a0.log
-
-echo
-tail -n 1 log.cfg0
-tail -n 1 log.cfg1
-tail -n 1 log.cfg2
+tail -n 1 cfg0.log
+tail -n 1 cfg1.log
+tail -n 1 cfg2.log
 
 echo 
 tail -n 1 a0.log
@@ -170,6 +167,8 @@ tail -n 1 mongos0.log
 tail -n 1 mongos1.log
 tail -n 1 mongos2.log
 tail -n 1 mongos3.log
+
+
 
 ```
 
