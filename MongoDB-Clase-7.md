@@ -189,11 +189,67 @@ tags
 version
 ```
 
+### Configurando el Cluster
 
+Todos los procesos tienen que estar corriente
 
+Para iniciar los shards, primero hay que crear los replica set y luego agregar el shard con sh.addShard() desde el mongos
 
+Me conecto al primer mongod (27000 en el ejemplo) e inicio la replica.
+```javascript
+rs.initiate()
+rs.status()
+rs.add("localhost:27001")
+rs.add("localhost:27002")
+rs.conf()
+rs.status()
+```
 
+Luego me conecto al mongos
+```javascript
+mongo
+sh.help()
+```
+Agrego el shard
 
+```javascript
+sh.addShard("a/localhost:27000")
+sh.status()
+```
+
+Repetir esto por cada replica set (4 total)
+```javascript
+rs.initiate()
+rs.add("localhost:27101")
+rs.add("localhost:27102")
+rs.status()
+```
+```javascript
+sh.addShard("b/localhost:27100")
+sh.status()
+```
+
+```javascript
+rs.initiate()
+rs.add("localhost:27201")
+rs.add("localhost:27202")
+rs.status()
+```
+```javascript
+sh.addShard("c/localhost:27200")
+sh.status()
+```
+
+```javascript
+rs.initiate()
+rs.add("localhost:27301")
+rs.add("localhost:27302")
+rs.status()
+```
+```javascript
+sh.addShard("d/localhost:27300")
+sh.status()
+```
 
 
 
