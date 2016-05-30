@@ -20,6 +20,30 @@ Se utiliza range-based partitioning para búsquedas performantes a través de m�
 No se busca en todos los servers, solo en el que coincide con la shard key.
 
 Replication With Sharding
+Tener en cuenta que se múltiplica la cantidad de documentos que almacenamos.
+
+Chunks y Operaciones
+La data que está contenida en un rango se llama "chunk". Por default, está configurado 100MB cada chunk.
+
+El sistema ejecuta dos operaciones automáticas.
+
+* Split
+* Migrate
+
+#### Split (operación simple)
+Divide el rango actual, creando otro.
+jane - joe
+joe - kyle
+
+Pasa a dividirse en:
+jane - joe
+joe - kate
+kate - kyle
+
+#### Migrate (operación costosa)
+Balancea los shards,(busca las diferencias). Es costosa por la transmisión de datos a través de la red a los demás shards.
+
+Supongamos que el Shard00 tiene un montón de data. Se puede migrar un chunk del Shard00 al Shard01. Los datos siguen disponibles mientras se hace la migración.
 
 
 
