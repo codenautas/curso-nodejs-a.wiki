@@ -120,11 +120,7 @@ mongod --shardsvr --replSet d --dbpath d0 --logpath d0.log --port 27300 --fork -
 mongod --shardsvr --replSet d --dbpath d1 --logpath d1.log --port 27301 --fork --logappend --smallfiles --oplogSize 50
 mongod --shardsvr --replSet d --dbpath d2 --logpath d2.log --port 27302 --fork --logappend --smallfiles --oplogSize 50
 
-# Mongos processes (No usar localhost, usar un nombre como configsrv.misservers.com)
-mongos --configdb configReplSet/Oscars-MacBook-Pro.local:26050,Oscars-MacBook-Pro.local:26051,Oscars-MacBook-Pro.local:26052 --fork --logappend --logpath mongos0.log #puerto default 27017
-mongos --configdb configReplSet/Oscars-MacBook-Pro.local:26050,Oscars-MacBook-Pro.local:26051,Oscars-MacBook-Pro.local:26052 --fork --logappend --logpath mongos1.log --port 26061
-mongos --configdb configReplSet/Oscars-MacBook-Pro.local:26050,Oscars-MacBook-Pro.local:26051,Oscars-MacBook-Pro.local:26052 --fork --logappend --logpath mongos2.log --port 26062
-mongos --configdb configReplSet/Oscars-MacBook-Pro.local:26050,Oscars-MacBook-Pro.local:26051,Oscars-MacBook-Pro.local:26052 --fork --logappend --logpath mongos3.log --port 26063
+
 ```
 
 Le damos permisos de ejecución (Linux o Mac)
@@ -162,11 +158,7 @@ tail -n 1 d0.log
 tail -n 1 d1.log
 tail -n 1 d2.log
 
-echo
-tail -n 1 mongos0.log
-tail -n 1 mongos1.log
-tail -n 1 mongos2.log
-tail -n 1 mongos3.log
+
 
 ```
 
@@ -184,6 +176,15 @@ rs.initiate( {
       { _id: 2, host: "Oscars-MacBook-Pro.local:26052" }
    ]
 } )
+```
+Luego de configurar los configsvr se incian los mongos processes
+
+```bash
+# Mongos processes (No usar localhost, usar un nombre como configsrv.misservers.com)
+mongos --configdb configReplSet/Oscars-MacBook-Pro.local:26050,Oscars-MacBook-Pro.local:26051,Oscars-MacBook-Pro.local:26052 --fork --logappend --logpath mongos0.log #puerto default 27017
+mongos --configdb configReplSet/Oscars-MacBook-Pro.local:26050,Oscars-MacBook-Pro.local:26051,Oscars-MacBook-Pro.local:26052 --fork --logappend --logpath mongos1.log --port 26061
+mongos --configdb configReplSet/Oscars-MacBook-Pro.local:26050,Oscars-MacBook-Pro.local:26051,Oscars-MacBook-Pro.local:26052 --fork --logappend --logpath mongos2.log --port 26062
+mongos --configdb configReplSet/Oscars-MacBook-Pro.local:26050,Oscars-MacBook-Pro.local:26051,Oscars-MacBook-Pro.local:26052 --fork --logappend --logpath mongos3.log --port 26063
 ```
 
 Veamos los metadatos de los config server
@@ -319,7 +320,9 @@ Con las stats puedo ver los nchunks y los shards.
 
 
 
-
+https://docs.mongodb.com/manual/tutorial/deploy-shard-cluster/
+https://docs.mongodb.com/manual/core/sharding-chunk-migration/#chunk-migration-procedure
+https://docs.mongodb.com/manual/core/sharding-balancing/
 
 
 
