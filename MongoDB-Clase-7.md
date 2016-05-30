@@ -324,6 +324,30 @@ https://docs.mongodb.com/manual/tutorial/deploy-shard-cluster/
 https://docs.mongodb.com/manual/core/sharding-chunk-migration/#chunk-migration-procedure
 https://docs.mongodb.com/manual/core/sharding-balancing/
 
+Ejercicio
+
+Levantar 2 shards con 2 replicas
+Crear una sharded collection de personas (100 mil personas)
+Ver las stats(cuantos chunks se crearon?)
+
+hacer queries a los shards (buscar personas por la shard key)
+
+Ver los indices de la collection
+Crear un indice por salario y ver los indices
+
+Ver con explain las execution stats de la query
+```javascript
+db.personas.find({_id:"un _id"}) //Targeted Query. Ver shard index
+```
+Ver con explain las execution stats de la query por algo que no está indexado
+
+```javascript
+exp = db.personas.explain("executionStats")
+exp.find({salary:{$gt:1000}}) //Ver shard Merge
+```
+Puede que se consulte el shard pero no tenga el documento (scatter / gatter query ). No usa la shard key
+
+
 
 
 
