@@ -196,6 +196,10 @@ Todos los procesos tienen que estar corriente
 Para iniciar los shards, primero hay que crear los replica set y luego agregar el shard con sh.addShard() desde el mongos
 
 Me conecto al primer mongod (27000 en el ejemplo) e inicio la replica.
+```bash
+mongod --port 27000
+```
+
 ```javascript
 rs.initiate()
 rs.status()
@@ -218,6 +222,9 @@ sh.status()
 ```
 
 Repetir esto por cada replica set (4 total)
+```bash
+mongod --port 27100
+```
 ```javascript
 rs.initiate()
 rs.add("localhost:27101")
@@ -229,6 +236,9 @@ sh.addShard("b/localhost:27100")
 sh.status()
 ```
 
+```bash
+mongod --port 27200
+```
 ```javascript
 rs.initiate()
 rs.add("localhost:27201")
@@ -239,7 +249,9 @@ rs.status()
 sh.addShard("c/localhost:27200")
 sh.status()
 ```
-
+```bash
+mongod --port 27300
+```
 ```javascript
 rs.initiate()
 rs.add("localhost:27301")
