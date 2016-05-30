@@ -61,10 +61,24 @@ Cluster Setup
 
 Total de procesos
 1 mongos process (puedo levantar los que quiero, son stateless)
-1 config server (3 para prod)
+3 config server (1 para localhost, conviene 3 para prod)
 12 mongod (4 shards * 3 replicas)
 
+Creando el cluster
 
+Crear un archivo run.sh
+```bash
+vim run.sh
+```
+
+```bash
+
+
+```
+
+```javascript
+
+```
 
 
 
