@@ -347,6 +347,32 @@ exp.find({salary:{$gt:1000}}) //Ver shard Merge
 ```
 Puede que se consulte el shard pero no tenga el documento (scatter / gatter query ). No usa la shard key
 
+### Pre-splitting
+Cuando cargo data inicialmente, lo hago en una replica y luego se migra automáticamente. Para evitar esto, se puede hacer un pre-splitting, que es generar los rangos antes de hacer la carga de los datos.
+
+Este código es conceptual, no funciona ya que name es texto y no nro.
+```javascript
+sh.shardCollection("geo.cities",{name:1},true)
+
+for(var i = 0; i < 100; i++){
+   sh.splitAt("geo.cities",{name: 1000000 * i / 100});
+}
+
+db.chunks.find({ns:/geo/}).pretty()
+```
+
+
+## Sharding Tips
+* Solo hacer shards de grandes collections
+* Elegir la shard key cuidadosamente
+* Tener en cuenta pre-splitting
+* Monitorear el aumento de shard keys en inserts
+* Es fácil agregar un shard, pero hay que tener en cuenta el tiempo de migración
+* Conectarse siempre al mongos a menos que sea una tarea administrativa (mongos en default port)
+* Usar un logical name para los config servers (config.myreplica.com)
+* Usar réplicas para los config server y no mirroring
+
+
 
 
 
