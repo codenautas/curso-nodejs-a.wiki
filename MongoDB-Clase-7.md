@@ -361,6 +361,17 @@ for(var i = 0; i < 100; i++){
 db.chunks.find({ns:/geo/}).pretty()
 ```
 
+### Elección de la Shard Key
+Supongamos que estamos haciendo un email server y tenemos la siguiente collection
+
+messages
+--------
+{_id:<message_id>, mailbox_id:___, 
+ sender_id:___, subject:___, date:___, 
+ body:___, read:<bool>, ...
+}
+Tenemos millones de usuarios (email addresses / mailboxes), entonces queremos hacer un shard. Cual de todas las properties es una buena shard key?
+Es mailbox_id, si busco por mailbox_id podría acceder a todos los mensajes de una casilla directamente. Si eligiera el mensaje, tendría que buscar por número de message_id y no agrupo información. 
 
 ## Sharding Tips
 * Solo hacer shards de grandes collections
