@@ -49,6 +49,8 @@ mongo localhost/admin -u dba -p
 ```
 Luego ingreso la contraseña y chequeo las bases de datos
 
+Cuando creo al usuario, lo creo solo para esa base.
+
 ```javascript
 show dbs
 db
@@ -72,14 +74,22 @@ db.system.users.find()
 ```
 Solo lo puede manipular el userAdminAnyDatabase
 
-Ahora vamos a crear un usuario para una sola base de datos, utilizando el usuario admin
+Ahora vamos a crear un usuario con permisos readWrite para una sola base de datos, utilizando el usuario dba
 ```javascript
 use sales
 var me = { user:"salesManager" ,pwd: "sales", roles: ["readWrite"] }
 db.createUser(me)
 ```
-
 Cuando quiera utilizar el usuario sales, solo me puedo conectar a la sales database
+
+Otra forma de crear un usuario es
+```javascript
+use unadb
+db.createUser("username","unapassword")
+db.auth("username","unapassword")
+```
+
+Hay admin users y regular users. Los admin tienen acceso a todas las db.
 
 ### Cluster Authentication
 Se puede autenticar entre clusters usando un keyFile. Los datos no viajan encriptados, solo es la autenticación, si quiero encriptar, hay que compilar mongodb con la opción ssl.
