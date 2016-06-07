@@ -33,7 +33,13 @@ Creo un objeto user en la consola de mongo
 var me = { user:"dba" ,pwd: "anitalavalatina", roles: ["userAdminAnyDatabase"] }
 ```
 Como se ve se le asigna un rol
+
 Ver todos los [Roles](https://docs.mongodb.com/manual/core/security-built-in-roles/)
+
+Luego
+```javascript
+db.createUser(me)
+```
 
 ## Backup and Recovery
 
