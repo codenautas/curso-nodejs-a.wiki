@@ -135,9 +135,8 @@ Son de tamaño fijo, no se pueden borrar elementos, se utiliza en el oplog, sirv
 [TTL Collections](https://docs.mongodb.com/manual/tutorial/expire-data/)
 Sirve para expirar un objeto creando un indice.
 
-
-
-## GridFS
+## [GridFS](https://docs.mongodb.com/manual/core/gridfs/)
+El límite de un archivo BSON es 16MB, si quiero guardar un binario grande puedo utilizar GridFS.
 
 ## Hardware Configurations
 
