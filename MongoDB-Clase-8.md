@@ -126,7 +126,16 @@ El 3er paso es hacer backup de cada replica set
 El 4to paso es habilitar nuevamente el balancer (sh.startBalancer())
 
 
+
+
 ## Misc Features
+[Capped Collections](https://docs.mongodb.com/manual/core/capped-collections/)
+Son de tamaño fijo, no se pueden borrar elementos, se utiliza en el oplog, sirve para performance
+
+[TTL Collections](https://docs.mongodb.com/manual/tutorial/expire-data/)
+Sirve para expirar un objeto creando un indice.
+
+
 
 ## GridFS
 
