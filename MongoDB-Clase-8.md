@@ -75,11 +75,11 @@ Solo lo puede manipular el userAdminAnyDatabase
 Ahora vamos a crear un usuario para una sola base de datos, utilizando el usuario admin
 ```javascript
 use sales
-var me = { user:"sales" ,pwd: "sales", roles: ["readWrite"] }
+var me = { user:"salesManager" ,pwd: "sales", roles: ["readWrite"] }
 db.createUser(me)
 ```
 
-
+Cuando quiera utilizar el usuario sales, solo me puedo conectar a la sales database
 ## Backup and Recovery
 
 ## Misc Features
