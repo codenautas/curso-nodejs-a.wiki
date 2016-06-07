@@ -183,9 +183,9 @@ show collections
 db.fs.files.find().pretty()
 db.fs.chunks.find({},{data:0}).pretty()
 ```
+Ejemplos de (GridFS)[http://thecodebarbarian.com/mongodb-gridfs-stream] 
 
-
-
+Gracias!
 
 
 
