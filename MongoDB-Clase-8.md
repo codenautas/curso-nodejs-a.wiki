@@ -123,6 +123,8 @@ ssh.stopBalancer()
 ```
 El 2do paso es hacer backup de la config database (usar mongodump)
 El 3er paso es hacer backup de cada replica set
+El 4to paso es habilitar nuevamente el balancer (sh.startBalancer())
+
 
 ## Misc Features
 
