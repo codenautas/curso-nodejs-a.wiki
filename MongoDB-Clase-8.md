@@ -80,6 +80,11 @@ db.createUser(me)
 ```
 
 Cuando quiera utilizar el usuario sales, solo me puedo conectar a la sales database
+
+### Cluster Authentication
+Se puede autenticar entre clusters usando un keyFile. Los datos no viajan encriptados, solo es la autenticación, si quiero encriptar, hay que compilar mongodb con la opción ssl.
+
+
 ## Backup and Recovery
 
 ## Misc Features
