@@ -40,6 +40,45 @@ Luego
 ```javascript
 db.createUser(me)
 ```
+Una vez ejecutado esto ya no puedo ejecutar mas operaciones hasta que inicie sesión con mi cuenta.
+
+Me deslogueo de mongo e ingreso de la siguiente forma
+
+```javascript
+mongo localhost/admin -u dba -p
+```
+Luego ingreso la contraseña y chequeo las bases de datos
+
+```javascript
+show dbs
+db
+use admin
+show collections
+```
+
+No puedo ejecutar show collections porque el rol que tengo no me alcanza para leer y escribir
+
+Vamos a crear otro usuario
+```javascript
+var me = { user:"developer" ,pwd: "mongo", roles: ["readWriteAnyDatabase"] }
+```
+
+```bash
+mongo localhost/admin -u developer -p
+```
+```bash
+show collections
+db.system.users.find()
+```
+Solo lo puede manipular el userAdminAnyDatabase
+
+Ahora vamos a crear un usuario para una sola base de datos, utilizando el usuario admin
+```javascript
+use sales
+var me = { user:"sales" ,pwd: "sales", roles: ["readWrite"] }
+db.createUser(me)
+```
+
 
 ## Backup and Recovery
 
