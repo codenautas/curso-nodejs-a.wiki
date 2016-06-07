@@ -117,10 +117,9 @@ Se necesita habiltar el journal, si no se habilita, pueden haber inconsistencias
 #### Backup Sharded Cluster
 Se backupea cada shard por separado y el config server también.
 
-El primer paso es parar el balancer (porque mueve data entre shards)
-```javascript
-ssh.stopBalancer()
-```
+###### Pasos 
+
+1. Parar el balancer (porque mueve data entre shards) (ssh.stopBalancer())
 1. Hacer backup de la config database (usar mongodump)
 1. Hacer backup de cada replica set
 1. Habilitar nuevamente el balancer (sh.startBalancer())
