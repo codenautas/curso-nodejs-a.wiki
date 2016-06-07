@@ -137,6 +137,8 @@ Sirve para expirar un objeto creando un indice.
 
 ## [GridFS](https://docs.mongodb.com/manual/core/gridfs/)
 El límite de un archivo BSON es 16MB, si quiero guardar un binario grande puedo utilizar GridFS.
+Utilitario: [mongofiles](https://docs.mongodb.com/manual/reference/program/mongofiles/)
+
 
 ## Hardware Configurations
 
