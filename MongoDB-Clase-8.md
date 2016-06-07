@@ -115,6 +115,14 @@ Permite hot up and running.
 Se necesita habiltar el journal, si no se habilita, pueden haber inconsistencias.
 
 #### Backup Sharded Cluster
+Se backupea cada shard por separado y el config server también.
+
+El primer paso es parar el balancer (porque mueve data entre shards)
+```javascript
+ssh.stopBalancer()
+```
+El 2do paso es hacer backup de la config database (usar mongodump)
+El 3er paso es hacer backup de cada replica set
 
 ## Misc Features
 
