@@ -7,6 +7,9 @@ Welcome to the curso-nodejs-a wiki!
 * [MongoDB Clase 4](https://github.com/codenautas/curso-nodejs-a/wiki/MongoDB-Clase-4)
 * [MongoDB Clase 5](https://github.com/codenautas/curso-nodejs-a/wiki/MongoDB-Clase-5)
 * [MongoDB Clase 6](https://github.com/codenautas/curso-nodejs-a/wiki/MongoDB-Clase-6)
+* [MongoDB Clase 7](https://github.com/codenautas/curso-nodejs-a/wiki/MongoDB-Clase-7)
+* [MongoDB Clase 8](https://github.com/codenautas/curso-nodejs-a/wiki/MongoDB-Clase-8)
+* [Redis](https://github.com/codenautas/curso-nodejs-a/wiki/Redis)
 
 
 
