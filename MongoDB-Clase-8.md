@@ -139,8 +139,9 @@ Sirve para expirar un objeto creando un indice.
 El límite de un archivo BSON es 16MB, si quiero guardar un binario grande puedo utilizar GridFS.
 Utilitario: [mongofiles](https://docs.mongodb.com/manual/reference/program/mongofiles/)
 
+GridFS toma un archivo y utiliza 2 collections para representarlo. Una llamada files que contiene el nombre del archivo y su metadata y otra llamada chunks que contiene objetos BSON de 16MB con cada uno de los pedazitos del archivo.
 
-## Hardware Configurations
+
 
 
 
