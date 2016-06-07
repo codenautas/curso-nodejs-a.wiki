@@ -97,6 +97,25 @@ Se puede autenticar entre clusters usando un keyFile. Los datos no viajan encrip
 
 ## Backup and Recovery
 
+Backups para replica sets o indivual servers
+
+* Mongodump
+* Filesystem snapshot
+* Backup from Secondaries (que se puede bajar)
+
+#### mongodump
+mongodump --host --db --collection --oplog
+mongorestore {folder} --oplogReplay
+
+#### Filesystem snapshotting
+* LVN
+* Amazon EBS
+
+Permite hot up and running.
+Se necesita habiltar el journal, si no se habilita, pueden haber inconsistencias.
+
+#### Backup Sharded Cluster
+
 ## Misc Features
 
 ## GridFS
