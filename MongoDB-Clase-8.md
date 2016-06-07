@@ -141,6 +141,51 @@ Utilitario: [mongofiles](https://docs.mongodb.com/manual/reference/program/mongo
 
 GridFS toma un archivo y utiliza 2 collections para representarlo. Una llamada files que contiene el nombre del archivo y su metadata y otra llamada chunks que contiene objetos BSON de 16MB con cada uno de los pedazitos del archivo.
 
+```javascript
+
+// A simple example showing how to write a file to Gridstore using file location path.
+
+//Documentación Node.js Driver
+//http://mongodb.github.io/node-mongodb-native/2.1/api/GridStore.html#writeFile
+var MongoClient = require('mongodb').MongoClient,
+  GridStore = require('mongodb').GridStore,
+  ObjectID = require('mongodb').ObjectID,
+  fs = require("fs"),
+  test = require('assert');
+
+
+var file = "/Users/oscar/thriller.mp4";
+
+MongoClient.connect('mongodb://localhost:27017/videos', function(err, db) {
+  // Our file ID
+  var fileId = new ObjectID();
+
+  // Open a new file
+  var gridStore = new GridStore(db, fileId, 'w');
+
+  // Read the filesize of file on disk (provide your own)
+  var fileSize = fs.statSync(file).size;
+  // Read the buffered data for comparision reasons
+  var data = fs.readFileSync(file);
+
+  // Open the new file
+  gridStore.open(function(err, gridStore) {
+
+    // Write the file to gridFS
+    gridStore.writeFile(file, function(err, doc) {
+
+      // Read back all the written content and verify the correctness
+      GridStore.read(db, fileId, function(err, fileData) {
+        test.equal(data.toString('base64'), fileData.toString('base64'))
+        test.equal(fileSize, fileData.length);
+        
+        //Fin
+        db.close();
+      });
+    });
+  });
+});
+```
 
 
 
