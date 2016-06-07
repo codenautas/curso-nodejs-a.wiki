@@ -121,9 +121,9 @@ El primer paso es parar el balancer (porque mueve data entre shards)
 ```javascript
 ssh.stopBalancer()
 ```
-El 2do paso es hacer backup de la config database (usar mongodump)
-El 3er paso es hacer backup de cada replica set
-El 4to paso es habilitar nuevamente el balancer (sh.startBalancer())
+1. Hacer backup de la config database (usar mongodump)
+1. Hacer backup de cada replica set
+1. Habilitar nuevamente el balancer (sh.startBalancer())
 
 
 
